@@ -73,7 +73,7 @@ export const dataCounts: (e: LbEvent) => Readonly<Record<string, number>> | null
 
 - Produces (`src/infrastructure/files/events-file.ts`): `readEventsFile(path: string): readonly unknown[]` — throws (edge) if the file's top level is not an array.
 
-- [ ] **Step 1: Ignore first, then init git and commit the planning docs**
+- [x] **Step 1: Ignore first, then init git and commit the planning docs**
 
 `docs/assessment.md` (the assessment text) already exists from planning. `.gitignore`: `node_modules/`, `out/`, `docs/assessment.md`. Then:
 
@@ -83,7 +83,7 @@ git add .gitignore docs data && git status --short   # confirm docs/assessment.m
 git commit -m "docs: add design spec, implementation plan and assessment data"
 ```
 
-- [ ] **Step 2: Scaffold**
+- [x] **Step 2: Scaffold**
 
 `package.json`: `"type": "module"`; scripts `test: vitest run`, `typecheck: tsc --noEmit`, `replay: tsx src/cli/replay.ts`, `dev: tsx src/server.ts`.
 
@@ -94,13 +94,13 @@ npm install -D typescript tsx vitest @types/node
 
 `tsconfig.json`: `strict`, `target: ES2022`, `module: ESNext`, `moduleResolution: Bundler`, `noEmit`, include `src`, `tests`.
 
-- [ ] **Step 3: Agent guidance files**
+- [x] **Step 3: Agent guidance files**
 
 `AGENTS.md` (under 60 lines, routes, never copies the rules): one-line identity; "Where things live" table (design = single source of truth for rules; plan = status via checkboxes; `src/<layer>/CONTEXT.md`; `tests/`, `data/`, `out/`); "Route by task" table (building → next unchecked plan task, stop at candidate review; changing a rule → design Rules table, then `src/domain/CONTEXT.md`; README/BRIEF → plan Task 11/12); "Always" list: functional rules, import rule, UTC only, no new statuses, tests by `event_id`, commit conventions (small commits, `review:` prefix for review fixes, never squash, no `Co-Authored-By` trailer).
 `CLAUDE.md`: exactly `@AGENTS.md`.
 Each `src/<layer>/CONTEXT.md`, five short sections: one job · May import · Read first · Do NOT load · Check (test command, then candidate review). Import lines as in Global Constraints.
 
-- [ ] **Step 4: Write failing tests**
+- [x] **Step 4: Write failing tests**
 
 ```ts
 // tests/unit/domain/events.test.ts
@@ -124,11 +124,11 @@ test('no classes in src', () => { /* no file in src/ matches /^\s*(export\s+)?(a
 test('domain never reads the wall clock', () => { /* no src/domain file contains 'Date.now(' or 'new Date(' */ })
 ```
 
-- [ ] **Step 5: Run** `npm test` → events/file tests FAIL (modules missing); architecture tests PASS (nothing to violate yet).
-- [ ] **Step 6: Implement** `parseEvent`, `dataString`, `dataCounts`, `readEventsFile`.
-- [ ] **Step 7: Run** `npm test && npm run typecheck` → all PASS.
-- [ ] **Step 8: Commit** `chore: scaffold service, agent guidance, event parsing and architecture checks`
-- [ ] **Step 9: Stop for candidate review**
+- [x] **Step 5: Run** `npm test` → events/file tests FAIL (modules missing); architecture tests PASS (nothing to violate yet).
+- [x] **Step 6: Implement** `parseEvent`, `dataString`, `dataCounts`, `readEventsFile`.
+- [x] **Step 7: Run** `npm test && npm run typecheck` → all PASS.
+- [x] **Step 8: Commit** `chore: scaffold service, agent guidance, event parsing and architecture checks`
+- [x] **Step 9: Stop for candidate review**
 
 ---
 

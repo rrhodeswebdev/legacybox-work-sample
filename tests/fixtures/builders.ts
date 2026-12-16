@@ -20,3 +20,7 @@ export const ev = (type: string, over: Partial<LbEvent> = {}): LbEvent => {
 
 /** Replays events from an empty state and closes the last day. */
 export const play = (events: readonly unknown[]): Step => thenStep(replay(events), finish)
+
+/** POSTs a JSON body to a Hono app. Always sets Content-Type: without it Hono parses an empty body. */
+export const post = (app: { request: (path: string, init: RequestInit) => Response | Promise<Response> }, path: string, body: unknown) =>
+  app.request(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })

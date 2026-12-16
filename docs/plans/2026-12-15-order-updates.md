@@ -506,7 +506,7 @@ test('escapes labels', () => {
   - `GET /healthz` → `{ ok: true }`.
 - `src/server.ts` (edge): `loadConfig(process.env)`, `serve({ fetch: createApp({ store: createMemoryStore() }).fetch, port })`, close the server on SIGINT/SIGTERM.
 
-- [ ] **Step 1: Write failing tests**
+- [x] **Step 1: Write failing tests**
 
 ```ts
 test('POST /events returns what that event caused', async () => {
@@ -522,10 +522,10 @@ Write each of these out in full:
 - `digest is 404 until its day closes, then HTML` — POST D1 digitized → 404; POST D2 event → 200, `content-type` includes `text/html`, body contains `done`.
 - `bad body is a 400 and changes nothing` — POST `"hello"` → 400 `{ error }`; then `store.load()` equals `emptyServiceState()`.
 
-- [ ] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** `npm test && npm run typecheck` → PASS
-- [ ] **Step 5: Smoke test** `npm run dev` in the background, then `curl -s localhost:3000/healthz` and `curl -s -X POST localhost:3000/events -H 'content-type: application/json' --data @data/events.json | head -c 300`; stop the server.
-- [ ] **Step 6: Commit** `feat: Hono API for posting events and reading what families were told`
-- [ ] **Step 7: Stop for candidate review**
+- [x] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** `npm test && npm run typecheck` → PASS
+- [x] **Step 5: Smoke test** `npm run dev` in the background, then `curl -s localhost:3000/healthz` and `curl -s -X POST localhost:3000/events -H 'content-type: application/json' --data @data/events.json | head -c 300`; stop the server.
+- [x] **Step 6: Commit** `feat: Hono API for posting events and reading what families were told`
+- [x] **Step 7: Stop for candidate review**
 
 ---
 

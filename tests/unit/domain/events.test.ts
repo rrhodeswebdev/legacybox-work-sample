@@ -32,6 +32,17 @@ describe('parseEvent', () => {
     },
   )
 
+  test.each(['2026-12-99T09:00:00Z', '2026-13-01T09:00:00Z', '2026-02-29T09:00:00Z', '2026-04-31T09:00:00Z', '2026-12-01T24:00:00Z', '2026-12-01T10:60:00Z'])(
+    'rejects occurred_at %j: the shape is right but the date or time does not exist',
+    occurred_at => {
+      expect(parseEvent({ ...valid, occurred_at }).ok).toBe(false)
+    },
+  )
+
+  test.each(['2028-02-29T09:00:00Z', '2026-12-31T23:59:59Z'])('accepts real edge dates like %j', occurred_at => {
+    expect(parseEvent({ ...valid, occurred_at }).ok).toBe(true)
+  })
+
   test('missing data becomes {}', () => {
     const { data: _ignored, ...withoutData } = valid
     const result = parseEvent(withoutData)

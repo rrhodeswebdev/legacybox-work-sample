@@ -19,6 +19,7 @@
 - No new statuses: rules key only on event `type` and `data.reason`.
 - At most one digest per customer per UTC day, one section per order.
 - Tests refer to events by `event_id`, never by file position.
+- Each task's commit also ticks that task's checkboxes in this plan (candidate's decision): a checked task means built and tested; candidate approval shows as the next task starting, or as `review:` commits.
 - **Every task ends by stopping for the candidate's review.** Fixes the candidate asks for go in their own commit whose message starts `review:` and says what was wrong. Never squash, never amend a reviewed commit.
 - Commits carry no `Co-Authored-By` or other AI attribution trailer (candidate's decision). `AGENTS.md` states this under its commit conventions.
 - Time: the candidate tracks total working time themselves, across several evening sessions; Claude does not track or report time. Priority order if time runs short: Tasks 1–9 are the core slice, Task 10 (HTTP) next, Tasks 11–13 the writing. The candidate decides when to stop coding and move to the writing; the README says what was cut.
@@ -186,7 +187,7 @@ then applyEvent(state, event, watermark)
 
 `finish`: `watermark ? flushDay(state, day(watermark), watermark) : emptyStep(state)`.
 
-- [ ] **Step 1: Write failing tests** `tests/unit/domain/decide.test.ts`
+- [x] **Step 1: Write failing tests** `tests/unit/domain/decide.test.ts`
 
 ```ts
 test('a repeated event_id produces nothing and leaves state unchanged', () => {
@@ -210,11 +211,11 @@ test('malformed input: one warning, no throw, state unchanged', () => {
 })
 ```
 
-- [ ] **Step 2: Run** `npx vitest run tests/unit/domain/decide.test.ts` → FAIL
-- [ ] **Step 3: Implement** the files above. Immutable updates by spread (`{ ...state, orders: { ...state.orders, [id]: next } }`).
-- [ ] **Step 4: Run** `npm test && npm run typecheck` → PASS (architecture tests included)
-- [ ] **Step 5: Commit** `feat: pure domain core with dedupe, UTC watermark and replay fold`
-- [ ] **Step 6: Stop for candidate review**
+- [x] **Step 2: Run** `npx vitest run tests/unit/domain/decide.test.ts` → FAIL
+- [x] **Step 3: Implement** the files above. Immutable updates by spread (`{ ...state, orders: { ...state.orders, [id]: next } }`).
+- [x] **Step 4: Run** `npm test && npm run typecheck` → PASS (architecture tests included)
+- [x] **Step 5: Commit** `feat: pure domain core with dedupe, UTC watermark and replay fold`
+- [x] **Step 6: Stop for candidate review**
 
 ---
 

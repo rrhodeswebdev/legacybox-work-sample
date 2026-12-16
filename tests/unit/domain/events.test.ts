@@ -25,6 +25,13 @@ describe('parseEvent', () => {
     expect(parseEvent(raw).ok).toBe(false)
   })
 
+  test.each(['yesterday', '2026-12-01', '2026-12-01T10:00:00+02:00', '2026-12-01T10:00:00.5Z'])(
+    'rejects occurred_at %j: only YYYY-MM-DDTHH:MM:SSZ compares correctly as text',
+    occurred_at => {
+      expect(parseEvent({ ...valid, occurred_at }).ok).toBe(false)
+    },
+  )
+
   test('missing data becomes {}', () => {
     const { data: _ignored, ...withoutData } = valid
     const result = parseEvent(withoutData)

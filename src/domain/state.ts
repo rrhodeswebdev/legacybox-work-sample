@@ -1,0 +1,92 @@
+/** Lifecycle points a family is told about, in order. */
+export type StageType = 'box_received' | 'item_digitized' | 'order_ready' | 'box_shipped_back'
+export type NotifyType = StageType | 'item_needs_attention'
+
+export const STAGE: Readonly<Record<StageType, number>> = {
+  box_received: 1,
+  item_digitized: 2,
+  order_ready: 3,
+  box_shipped_back: 4,
+}
+
+/** A message that goes out right away. */
+export interface Notification {
+  readonly key: string
+  readonly customer_id: string
+  readonly order_id: string
+  readonly type: NotifyType
+  readonly event_id: string | null
+  readonly sent_at: string
+  readonly text: string
+}
+
+export interface AttentionItem {
+  readonly reason: string
+  readonly label: string
+  readonly sentImmediately: boolean
+  readonly toldRepairing: boolean
+  readonly toldFixed: boolean
+}
+
+export interface OrderState {
+  readonly order_id: string
+  readonly customer_id: string
+  /** Highest STAGE the family has been told about; 0 = nothing yet. */
+  readonly toldStage: number
+  /** box_received seen, message held until the count arrives. */
+  readonly boxHeld: boolean
+  readonly counts: Readonly<Record<string, number>> | null
+  /** Unique item_ids digitized so far. */
+  readonly digitized: readonly string[]
+  readonly items: Readonly<Record<string, { readonly label: string; readonly format: string }>>
+  /** item_ids digitized since the last digest. */
+  readonly newSinceDigest: readonly string[]
+  readonly attention: Readonly<Record<string, AttentionItem>>
+}
+
+export interface EngineState {
+  readonly seenEventIds: readonly string[]
+  readonly sentKeys: readonly string[]
+  /** Latest occurred_at seen: the engine's "now". */
+  readonly watermark: string | null
+  readonly orders: Readonly<Record<string, OrderState>>
+}
+
+export interface DigestOrder {
+  readonly order_id: string
+  readonly done: number
+  readonly total: number | null
+  readonly newItems: readonly { readonly item_id: string; readonly label: string; readonly format: string }[]
+  readonly attention: readonly { readonly item_id: string; readonly label: string; readonly reason: string; readonly fixed: boolean }[]
+}
+
+/** One daily email for one customer, a section per order. */
+export interface Digest {
+  readonly customer_id: string
+  readonly date: string
+  readonly orders: readonly DigestOrder[]
+}
+
+/** The result of any domain function: new state plus everything it caused. */
+export interface Step {
+  readonly state: EngineState
+  readonly notifications: readonly Notification[]
+  readonly digests: readonly Digest[]
+  readonly warnings: readonly string[]
+}
+
+export const initialState = (): EngineState => ({ seenEventIds: [], sentKeys: [], watermark: null, orders: {} })
+
+export const emptyStep = (state: EngineState): Step => ({ state, notifications: [], digests: [], warnings: [] })
+
+/** Runs `f` on the state `a` produced and concatenates both steps' outputs. */
+export const thenStep = (a: Step, f: (s: EngineState) => Step): Step => {
+  const b = f(a.state)
+  return {
+    state: b.state,
+    notifications: [...a.notifications, ...b.notifications],
+    digests: [...a.digests, ...b.digests],
+    warnings: [...a.warnings, ...b.warnings],
+  }
+}
+

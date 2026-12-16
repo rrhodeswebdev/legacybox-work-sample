@@ -1,0 +1,36 @@
+/** One event from the facility feed, after validation. */
+export interface LbEvent {
+  readonly event_id: string
+  readonly order_id: string
+  readonly customer_id: string
+  readonly type: string
+  readonly occurred_at: string
+  readonly data: Readonly<Record<string, unknown>>
+}
+
+export type ParseResult =
+  | { readonly ok: true; readonly event: LbEvent }
+  | { readonly ok: false; readonly error: string }
+
+const REQUIRED = ['event_id', 'order_id', 'customer_id', 'type', 'occurred_at'] as const
+
+const isRecord = (v: unknown): v is Readonly<Record<string, unknown>> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v)
+
+/** Validates raw input at the edge of the domain. Never throws. */
+export const parseEvent = (raw: unknown): ParseResult => {
+  if (!isRecord(raw)) return { ok: false, error: 'event is not an object' }
+  const missing = REQUIRED.filter(key => typeof raw[key] !== 'string' || raw[key] === '')
+  if (missing.length > 0) return { ok: false, error: `event is missing ${missing.join(', ')}` }
+  return {
+    ok: true,
+    event: {
+      event_id: raw.event_id as string,
+      order_id: raw.order_id as string,
+      customer_id: raw.customer_id as string,
+      type: raw.type as string,
+      occurred_at: raw.occurred_at as string,
+      data: isRecord(raw.data) ? raw.data : {},
+    },
+  }
+}

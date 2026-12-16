@@ -25,6 +25,8 @@ export interface Notification {
 export interface AttentionItem {
   readonly reason: string
   readonly label: string
+  /** When the problem was reported (event time). A repair is fixed only by a scan after this. */
+  readonly reportedAt: string
   readonly sentImmediately: boolean
   readonly toldRepairing: boolean
   readonly toldFixed: boolean
@@ -40,7 +42,8 @@ export interface OrderState {
   readonly counts: Readonly<Record<string, number>> | null
   /** Unique item_ids digitized so far. */
   readonly digitized: readonly string[]
-  readonly items: Readonly<Record<string, { readonly label: string; readonly format: string }>>
+  /** Per item: label, format, and the latest time it was scanned (event time). */
+  readonly items: Readonly<Record<string, { readonly label: string; readonly format: string; readonly scannedAt: string }>>
   /** item_ids digitized since the last digest. */
   readonly newSinceDigest: readonly string[]
   readonly attention: Readonly<Record<string, AttentionItem>>

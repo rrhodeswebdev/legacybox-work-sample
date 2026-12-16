@@ -6,6 +6,8 @@ type Handler = (state: EngineState, e: LbEvent, now: string) => Step
 
 const ignore: Handler = state => emptyStep(state)
 
+const later = (a: string, b: string): string => (b > a ? b : a)
+
 /**
  * Sends a lifecycle message unless the family already knows this stage or a later one
  * (fixed rule 2: nothing that is no longer true). Records the stage as told.
@@ -53,18 +55,23 @@ const itemsCounted: Handler = (state, e, now) => {
 }
 
 /**
- * Record the item once (duplicates under new event_ids are ignored). Queue it for the digest
- * only while the order is not yet ready. The first item tells the family work has started.
+ * Record the item once: a repeat scan under a new event_id is not counted again, but its time
+ * is kept, so a repair can tell whether the item was scanned after the problem was reported.
+ * Queue the item for the digest only while the order is not yet ready.
+ * The first item tells the family work has started.
  */
 const itemDigitized: Handler = (state, e, now) => {
   const itemId = dataString(e, 'item_id')
   if (itemId === '') return { ...emptyStep(state), warnings: [`${e.event_id}: item_digitized without an item_id, skipped`] }
   const order = orderFor(state, e)
-  if (order.digitized.includes(itemId)) return emptyStep(state)
+  const known = order.items[itemId]
+  if (known && order.digitized.includes(itemId)) {
+    return emptyStep(withOrder(state, { ...order, items: { ...order.items, [itemId]: { ...known, scannedAt: later(known.scannedAt, e.occurred_at) } } }))
+  }
   const recorded = withOrder(state, {
     ...order,
     digitized: [...order.digitized, itemId],
-    items: { ...order.items, [itemId]: { label: dataString(e, 'label'), format: dataString(e, 'format') } },
+    items: { ...order.items, [itemId]: { label: dataString(e, 'label'), format: dataString(e, 'format'), scannedAt: e.occurred_at } },
     newSinceDigest: order.toldStage < STAGE.order_ready ? [...order.newSinceDigest, itemId] : order.newSinceDigest,
   })
   return sendStage(recorded, e.order_id, 'item_digitized', e.event_id, now, startedText())
@@ -91,7 +98,7 @@ const itemNeedsAttention: Handler = (state, e, now) => {
       ...order,
       attention: {
         ...order.attention,
-        [itemId]: { reason, label, sentImmediately, toldRepairing: known?.toldRepairing ?? false, toldFixed: false },
+        [itemId]: { reason, label, reportedAt: e.occurred_at, sentImmediately, toldRepairing: known?.toldRepairing ?? false, toldFixed: false },
       },
     })
 

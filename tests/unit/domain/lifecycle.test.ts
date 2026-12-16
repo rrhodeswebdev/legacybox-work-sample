@@ -46,9 +46,19 @@ describe('digitized items', () => {
     expect(order.newSinceDigest).toEqual(['a'])
   })
 
-  test('label and format are kept for the digest', () => {
+  test('label, format and scan time are kept for the digest', () => {
     const order = play([ev('item_digitized', { data: { item_id: 'a', label: 'Christmas 1994', format: 'VHS' } })]).state.orders['ord_1']!
-    expect(order.items['a']).toEqual({ label: 'Christmas 1994', format: 'VHS' })
+    expect(order.items['a']).toEqual({ label: 'Christmas 1994', format: 'VHS', scannedAt: '2026-12-01T10:00:00Z' })
+  })
+
+  test('a repeat scan of the same item keeps the latest scan time, in event time', () => {
+    const order = replay([
+      ev('item_digitized', { data: { item_id: 'a' }, occurred_at: '2026-12-01T10:00:00Z' }),
+      ev('item_digitized', { data: { item_id: 'a' }, occurred_at: '2026-12-01T15:00:00Z' }),
+      ev('item_digitized', { data: { item_id: 'a' }, occurred_at: '2026-12-01T12:00:00Z' }),
+    ]).state.orders['ord_1']!
+    expect(order.items['a']!.scannedAt).toBe('2026-12-01T15:00:00Z')
+    expect(order.digitized).toEqual(['a'])
   })
 
   test('an item finished after "ready" is counted but not queued for the digest', () => {

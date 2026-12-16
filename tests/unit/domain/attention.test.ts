@@ -25,7 +25,8 @@ describe('items that need attention', () => {
   test('a repairing item is recorded for the digest with nothing told yet', () => {
     const order = replay([attention('x', 'tape_broken_repairing', 'Wedding')]).state.orders['ord_1']!
     expect(order.attention['x']).toEqual({
-      reason: 'tape_broken_repairing', label: 'Wedding', sentImmediately: false, toldRepairing: false, toldFixed: false,
+      reason: 'tape_broken_repairing', label: 'Wedding', reportedAt: '2026-12-01T10:00:00Z',
+      sentImmediately: false, toldRepairing: false, toldFixed: false,
     })
   })
 

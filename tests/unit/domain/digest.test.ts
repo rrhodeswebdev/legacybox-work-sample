@@ -45,7 +45,7 @@ describe('daily digest', () => {
   })
 
   test('repair told with the fix when both happen the same day', () => {
-    const r = play([repairing('x', D1), digitized('x', D1), nextDay(D2)])
+    const r = play([repairing('x', D1), digitized('x', '2026-12-01T15:00:00Z'), nextDay(D2)])
     expect(r.digests[0]!.orders[0]!.attention).toEqual([{ item_id: 'x', label: 'Wedding', reason: 'tape_broken_repairing', fixed: true }])
   })
 
@@ -55,6 +55,31 @@ describe('daily digest', () => {
       ['2026-12-01', [false]],
       ['2026-12-02', [true]],
     ])
+  })
+
+  describe('a repair is fixed only by a scan after it was reported', () => {
+    const attentionLines = (r: ReturnType<typeof play>, date: string) =>
+      r.digests.filter(d => d.date === date).flatMap(d => d.orders.flatMap(o => o.attention.map(a => [a.item_id, a.fixed])))
+
+    test('a scan from before the report does not count as the fix', () => {
+      const r = play([digitized('x', D1), repairing('x', D2), nextDay(D3)])
+      expect(attentionLines(r, '2026-12-02')).toEqual([['x', false]])
+    })
+
+    test('a new scan after the report counts as the fix', () => {
+      const r = play([digitized('x', D1), repairing('x', D2), digitized('x', '2026-12-02T15:00:00Z'), nextDay(D3)])
+      expect(attentionLines(r, '2026-12-02')).toEqual([['x', true]])
+    })
+
+    test('an old scan that arrives late, after the report, does not count', () => {
+      const r = play([repairing('x', '2026-12-02T12:00:00Z'), digitized('x', '2026-12-02T09:00:00Z'), nextDay(D3)])
+      expect(attentionLines(r, '2026-12-02')).toEqual([['x', false]])
+    })
+
+    test('a report that arrives late still sees a scan made after it', () => {
+      const r = play([digitized('x', '2026-12-02T15:00:00Z'), repairing('x', '2026-12-02T09:00:00Z'), nextDay(D3)])
+      expect(attentionLines(r, '2026-12-02')).toEqual([['x', true]])
+    })
   })
 
   test('an open repair is told once, not every day', () => {

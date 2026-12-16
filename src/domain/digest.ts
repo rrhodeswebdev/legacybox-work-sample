@@ -14,8 +14,10 @@ const sum = (counts: Readonly<Record<string, number>>): number => Object.values(
 
 /**
  * The repair lines for one order, and the attention records updated to match.
- * A finished repair is told once as fixed. An open repair is told once as "being repaired",
- * and only while the order is not ready (fixed rule 2: nothing that is no longer true).
+ * A repair is fixed only by a scan made after it was reported (event time, so a late-arriving
+ * old scan never counts). A finished repair is told once as fixed. An open repair is told once
+ * as "being repaired", and only while the order is not ready (fixed rule 2: nothing that is no
+ * longer true).
  */
 const repairLines = (order: OrderState): { lines: AttentionLine[]; attention: Record<string, AttentionItem> } => {
   const lines: AttentionLine[] = []
@@ -23,7 +25,7 @@ const repairLines = (order: OrderState): { lines: AttentionLine[]; attention: Re
   for (const [item_id, a] of Object.entries(order.attention)) {
     if (a.sentImmediately || a.toldFixed) continue
     const line = { item_id, label: a.label, reason: a.reason }
-    if (order.digitized.includes(item_id)) {
+    if ((order.items[item_id]?.scannedAt ?? '') > a.reportedAt) {
       lines.push({ ...line, fixed: true })
       attention[item_id] = { ...a, toldFixed: true }
     } else if (!a.toldRepairing && order.toldStage < STAGE.order_ready) {

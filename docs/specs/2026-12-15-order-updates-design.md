@@ -124,7 +124,7 @@ The candidate chose **A**.
 | `box_received` + `items_counted` | **Right away**, one message: "we've got your box" with the counts by format |
 | first `item_digitized` for an order | **Right away**: "we've started on your memories" |
 | later `item_digitized` | **Daily digest**: progress ("38 of 142 done") and labels where present |
-| `item_needs_attention`, reason `tape_broken_repairing` | **Daily digest**, told together with the fix if the item has been digitized by then |
+| `item_needs_attention`, reason `tape_broken_repairing` | **Daily digest**, told together with the fix if the item has been digitized again since the report |
 | `item_needs_attention`, reason `cannot_play_mold` | **Right away** |
 | `order_quality_checked` | **Never** (internal step) |
 | `order_ready` | **Right away** |
@@ -194,6 +194,13 @@ now done" line is still true and stays.
 - `tape_broken_repairing` goes into the pending digest. At flush, if that item
   has since been digitized, the digest says it needed a repair and is now done;
   otherwise it says it is being repaired.
+- *Candidate's decision (Task 6 review):* "since" is strict. Only a scan whose
+  `occurred_at` is later than the repair report's counts as the fix. A scan from
+  before the report does not count, even if it arrives late. In the real file
+  `itm_3` was scanned on Dec 1 (`evt_0116`, arriving late) before the repair was
+  reported on Dec 3 04:12 (`evt_0005`); the fix is the Dec 3 20:05 re-scan
+  (`evt_0009`). Comparing event times, not arrival order, also lets a report
+  that arrives late still see a scan made after it.
 - *Claude's call:* if "being repaired" went out and the item is digitized later,
   the next digest says it is fixed, so the worry is closed rather than left open.
 - `cannot_play_mold` goes out right away.

@@ -566,8 +566,8 @@ For each section Claude asks the listed question, drafts from the answer, and th
 
 **Files:** Create `docs/ai-transcripts/` (contents chosen by the candidate)
 
-- [ ] **Step 1:** Copy this work's Claude Code session files from `~/.claude/projects/` into `docs/ai-transcripts/`. The candidate reads them for anything private before staging.
-- [ ] **Step 2:** In a fresh clone: `npm install && npm test && npm run typecheck && npm run replay` → all pass, `11 notifications, 6 digests`.
-- [ ] **Step 3:** `git status` shows `docs/assessment.md` untracked-and-ignored, never committed (`git log --all -- docs/assessment.md` is empty).
-- [ ] **Step 4:** Candidate confirms hours in the README.
-- [ ] **Step 5: Commit** `docs: add AI session transcripts`; candidate pushes and sends the repo link.
+- [x] **Step 1:** Copy this work's Claude Code session files from `~/.claude/projects/` into `docs/ai-transcripts/`. The candidate reads them for anything private before staging.
+- [x] **Step 2:** In a fresh clone: `npm install && npm test && npm run typecheck && npm run replay` → all pass, `11 notifications, 6 digests`.
+- [x] **Step 3:** `git status` shows `docs/assessment.md` untracked-and-ignored, never committed (`git log --all -- docs/assessment.md` is empty).
+- [x] **Step 4:** Candidate confirms hours in the README.
+- [x] **Step 5: Commit** `docs: add AI session transcripts`; candidate pushes and sends the repo link.

@@ -184,10 +184,13 @@ now done" line is still true and stays.
   message in `notifications.json` stamped with the flush time. A count arriving
   after that sends nothing new; the total shows up in digest progress
   ("12 of 142 done").
-- *Claude's call:* if a later-stage message (e.g. "we've started") is about to go
-  out while the box message is still held, the held box message is released
-  first, with whatever count is known, so the family never misses it and the
-  stage rule never drops it.
+- *Claude's call:* if "we've started" is about to go out while the box message
+  is still held, the held box message is released first, with whatever count is
+  known, so the family never misses it and the stage rule never drops it.
+  *Changed at the final review:* it is never released ahead of "ready" or
+  "shipped". By then "we'll let you know as soon as we start" is no longer true
+  (fixed rule 2), so the held message is dropped, as it is when `order_ready` is
+  an order's first event.
 
 ### Attention items
 

@@ -20,6 +20,11 @@ describe('lifecycle messages', () => {
     expect(r.notifications.map(n => n.type)).toEqual(['order_ready'])
   })
 
+  test('a held box message is not released ahead of "ready": nothing earlier than ready goes out', () => {
+    const r = play([ev('box_received'), ev('order_ready'), ev('box_shipped_back')])
+    expect(r.notifications.map(n => n.type)).toEqual(['order_ready', 'box_shipped_back'])
+  })
+
   test('a held box message is released before "started"', () => {
     const r = play([ev('box_received'), digitized('a')])
     expect(r.notifications.map(n => n.type)).toEqual(['box_received', 'item_digitized'])

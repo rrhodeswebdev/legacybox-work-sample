@@ -22,9 +22,10 @@ export const sendStage = (
 ): Step => {
   const order = state.orders[orderId]
   if (!order || STAGE[type] <= order.toldStage) return emptyStep(state)
-  // A later stage is going out while the arrival message is still held: release it first,
-  // so the family never misses it and the stage check never drops it.
-  if (STAGE[type] > STAGE.box_received && order.toldStage < STAGE.box_received && order.boxHeld) {
+  // "Started" is going out while the arrival message is still held: release it first, so the
+  // family hears the box arrived before work began. Never ahead of "ready" or "shipped": by then
+  // "we'll let you know as soon as we start" is no longer true (fixed rule 2).
+  if (type === 'item_digitized' && order.toldStage < STAGE.box_received && order.boxHeld) {
     return thenStep(sendStage(state, orderId, 'box_received', null, now, boxText(order.counts)), s =>
       sendStage(s, orderId, type, eventId, now, text),
     )

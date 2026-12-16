@@ -53,8 +53,7 @@ Settings come from `PORT`, `DATA_PATH` and `OUT_DIR`, with the defaults above.
 
 **Cut, most important first:**
 
-- **Time zones.** This is the cut that matters most. Right now the service is
-  missing localization: digest days are UTC days, so an email can't go out at a
+- **Time zones.** Right now the service is missing localization: digest days are UTC days, so an email can't go out at a
   sensible time for where the customer actually lives. A family in California
   gets "today's" digest at 4 pm, and one evening's work is split across two
   emails. Doing it properly means storing each customer's time zone, closing
@@ -126,15 +125,15 @@ Details that came up along the way:
 
 **Telling the family about a broken tape right away.** Fixed rule 4 says
 they hear about a problem without waiting days, and the simplest reading is
-"every problem goes out the moment it happens." I almost did that. What tipped
-me: a tape we're repairing often gets fixed the same day. Holding it until the
-morning digest gives us the chance to fix it first before causing concern, and
+"every problem goes out the moment it happens." I almost did that. I didn't,
+because a tape we're repairing often gets fixed the same day. Holding it until
+the morning digest gives us the chance to fix it first before causing concern, and
 then the family reads "it needed a repair, and it's fixed" in one go, instead of
 a worrying message followed by a relieved one. Mold is different: once we've
 determined the item is irreplaceable, waiting can't change anything, so the
-family hears right away. In the real file, the Wedding
-tape is reported broken at 04:12 on Dec 3 and scanned at 20:05 the same day, and
-the Dec 3 digest tells both together.
+family hears right away. In the real file, the Wedding tape is reported broken
+at 04:12 on Dec 3 and scanned at 20:05 the same day, and the Dec 3 digest tells
+both together.
 
 Two other rules I weighed:
 
@@ -175,8 +174,7 @@ src/
 
 ## What breaks first at 100× the volume
 
-I tested this instead of guessing: `npm run scale` copies `events.json` 100
-times over (200 customers, 300 orders, each with their own ids, interleaved the
+`npm run scale` copies `events.json` 100 times over (200 customers, 300 orders, each with their own ids, interleaved the
 way a real feed arrives) and times a replay.
 
 | Volume | Events | Total time | Per event |
@@ -220,8 +218,8 @@ these documents. How I kept it honest:
   voice) was my call, written into the design before any code existed.
 - **One task at a time, with a stop after each.** Claude stopped after every
   task with a summary of what changed, which tests prove it, and every judgment
-  call it made on its own, so I could accept or overturn each one. Several
-  rules changed at those stops.
+  call it made on its own, so I could accept or overturn each one. The
+  stricter repair rule came out of one of those stops.
 - **Tests first, then checked against the real file.** Each rule was written as
   a failing test before the code. The expected numbers for `events.json` (11
   messages, 6 digests, 40/78/96 done) came from a separate simulation done
@@ -267,26 +265,24 @@ data. I asked whether the events were actually in the file:
 What I did about it: the rules key only on what the feed actually sends. The
 one place the code needs a default, a reason value it has never seen, goes out
 right away (the safe side of "don't make them wait days"), and that is one line
-in `src/domain/rules.ts`, not a new status. An invented status would have been
-a second vocabulary for the facility and support to keep in sync with the real
-one, and the first place a real feed and our rules would drift apart.
+in `src/domain/rules.ts`, not a new status. An invented status is a second
+vocabulary that the facility and support would have to keep in sync with the
+real one.
 
 ## One idea to make the wait easier
 
 **Show them a snapshot of their memories as they're digitized.** Alongside the
 progress in each digest, include a still frame from a few of the items finished
 that day: a moment from "Christmas 1994", a photo from the shoebox. "38 of 142
-done" tells a family we're working; a frame from their own tape shows them their
-memories are safe and coming back to life. It turns the wait into a small
-preview, and lets them relive those moments as they become digitized.
+done" tells a family we're working. A frame from their own tape is reassurance
+they can see, and it lets them relive those moments as they become digitized.
 
 It fits what's already built: the digest already lists each day's finished
 items, so each one would carry a link to a thumbnail. A few things to get right:
 the snapshot should link to their private online library rather than attach
 the memory to an email; it should pick a frame with something in it, not the
-blank lead-in of a tape; and the Wedding tape that needed a repair is exactly
-the one to show, because a frame from it says "it's fixed" better than any
-sentence.
+blank lead-in of a tape; and an item that needed a repair, like the Wedding
+tape, is a good one to show, because the frame shows the fix worked.
 
 ## Hours
 

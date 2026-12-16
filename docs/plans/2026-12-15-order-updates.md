@@ -371,7 +371,7 @@ Write each of these out in full with the setup and assertion named:
 
 Expected values come from a throwaway simulation of the approved rules run during planning. If the code disagrees, find out which is wrong before changing either; never edit a number to make a test pass.
 
-- [ ] **Step 1: Write the tests** — all on `const r = thenStep(replay(readEventsFile('data/events.json')), finish)`
+- [x] **Step 1: Write the tests** — all on `const r = thenStep(replay(readEventsFile('data/events.json')), finish)`
 
 ```ts
 test('rule 1: nobody gets the same update twice', () => {
@@ -404,9 +404,9 @@ test('totals: 11 notifications, 6 digests', () => {
 })
 ```
 
-- [ ] **Step 2: Run** `npm test` → PASS with no new implementation. A failure means a bug in Tasks 2–6 or in the simulation: investigate.
-- [ ] **Step 3: Commit** `test: check the four fixed rules and the file's traps against events.json`
-- [ ] **Step 4: Stop for candidate review**
+- [x] **Step 2: Run** `npm test` → PASS with no new implementation. A failure means a bug in Tasks 2–6 or in the simulation: investigate.
+- [x] **Step 3: Commit** `test: check the four fixed rules and the file's traps against events.json`
+- [x] **Step 4: Stop for candidate review**
 
 ---
 

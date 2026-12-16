@@ -332,7 +332,7 @@ newSinceDigest = []
 section empty ⇔ no newItems and no attention lines
 ```
 
-- [ ] **Step 1: Write failing tests** (`D1 = '2026-12-01T10:00:00Z'`, `D2 = '2026-12-02T10:00:00Z'`, `D3 = '2026-12-03T10:00:00Z'`)
+- [x] **Step 1: Write failing tests** (`D1 = '2026-12-01T10:00:00Z'`, `D2 = '2026-12-02T10:00:00Z'`, `D3 = '2026-12-03T10:00:00Z'`)
 
 ```ts
 test('one digest per customer per day, a section per order', () => {
@@ -357,11 +357,11 @@ Write each of these out in full with the setup and assertion named:
 - `empty counts give total null` — `items_counted` `{}` + digitized, D2 event → `total: null`.
 - `finish flushes the last day` — single-day input → `play` yields 1 digest.
 
-- [ ] **Step 2: Run** `npx vitest run tests/unit/domain/digest.test.ts` → FAIL
-- [ ] **Step 3: Implement** `flushDay` (pure; build the new orders record with spreads).
-- [ ] **Step 4: Run** `npm test && npm run typecheck` → PASS
-- [ ] **Step 5: Commit** `feat: one daily digest per customer with progress and repairs`
-- [ ] **Step 6: Stop for candidate review**
+- [x] **Step 2: Run** `npx vitest run tests/unit/domain/digest.test.ts` → FAIL
+- [x] **Step 3: Implement** `flushDay` (pure; build the new orders record with spreads).
+- [x] **Step 4: Run** `npm test && npm run typecheck` → PASS
+- [x] **Step 5: Commit** `feat: one daily digest per customer with progress and repairs`
+- [x] **Step 6: Stop for candidate review**
 
 ---
 

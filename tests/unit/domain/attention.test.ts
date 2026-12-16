@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { decide } from '../../../src/domain/decide'
+import { decide, replay } from '../../../src/domain/decide'
 import { attentionText } from '../../../src/domain/messages'
 import { initialState } from '../../../src/domain/state'
 import { ev, play } from '../../fixtures/builders'
@@ -23,7 +23,7 @@ describe('items that need attention', () => {
   })
 
   test('a repairing item is recorded for the digest with nothing told yet', () => {
-    const order = play([attention('x', 'tape_broken_repairing', 'Wedding')]).state.orders['ord_1']!
+    const order = replay([attention('x', 'tape_broken_repairing', 'Wedding')]).state.orders['ord_1']!
     expect(order.attention['x']).toEqual({
       reason: 'tape_broken_repairing', label: 'Wedding', sentImmediately: false, toldRepairing: false, toldFixed: false,
     })

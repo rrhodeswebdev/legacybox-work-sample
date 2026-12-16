@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest'
+import { replay } from '../../../src/domain/decide'
 import { boxText } from '../../../src/domain/messages'
 import { ev, play } from '../../fixtures/builders'
 
@@ -16,7 +17,7 @@ describe('box arrival', () => {
   })
 
   test('box_received alone is held: nothing goes out on that event', () => {
-    const r = play([ev('box_received')]).state.orders['ord_1']
+    const r = replay([ev('box_received')]).state.orders['ord_1']
     expect(r?.boxHeld).toBe(true)
     expect(r?.toldStage).toBe(0)
   })

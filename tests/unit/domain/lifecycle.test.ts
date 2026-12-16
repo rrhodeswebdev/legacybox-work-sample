@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest'
+import { replay } from '../../../src/domain/decide'
 import { readyText, shippedText, startedText } from '../../../src/domain/messages'
 import { ev, play } from '../../fixtures/builders'
 
@@ -40,7 +41,7 @@ describe('lifecycle messages', () => {
 
 describe('digitized items', () => {
   test('the same item under two event_ids counts once', () => {
-    const order = play([digitized('a'), digitized('a')]).state.orders['ord_1']!
+    const order = replay([digitized('a'), digitized('a')]).state.orders['ord_1']!
     expect(order.digitized).toEqual(['a'])
     expect(order.newSinceDigest).toEqual(['a'])
   })

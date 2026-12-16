@@ -257,7 +257,7 @@ test('count before box_received sends the message; the late box_received sends n
 
 Rules: `item_digitized` → `item_id` already in `digitized`: nothing. Else add to `digitized` and `items`; add to `newSinceDigest` only if `toldStage < STAGE.order_ready`; then `sendStage('item_digitized', …, startedText())`. `order_ready` / `box_shipped_back` → `sendStage`. `order_quality_checked` → nothing.
 
-- [ ] **Step 1: Write failing tests**
+- [x] **Step 1: Write failing tests**
 
 ```ts
 test('only the first digitized item sends "started"', () => {
@@ -280,9 +280,9 @@ test('happy path in order', () => {
 })
 ```
 
-- [ ] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** `npm test && npm run typecheck` → PASS
-- [ ] **Step 5: Commit** `feat: started, ready and shipped messages; drop anything no longer true`
-- [ ] **Step 6: Stop for candidate review**
+- [x] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** `npm test && npm run typecheck` → PASS
+- [x] **Step 5: Commit** `feat: started, ready and shipped messages; drop anything no longer true`
+- [x] **Step 6: Stop for candidate review**
 
 ---
 

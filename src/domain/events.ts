@@ -41,6 +41,12 @@ export const parseEvent = (raw: unknown): ParseResult => {
   }
 }
 
+/** A string field from `data`, or '' when it is missing or not a string. */
+export const dataString = (e: LbEvent, key: string): string => {
+  const value = e.data[key]
+  return typeof value === 'string' ? value : ''
+}
+
 /** `data.counts` as format → number, or null when absent or malformed. Non-number entries are dropped. */
 export const dataCounts = (e: LbEvent): Readonly<Record<string, number>> | null => {
   const counts = e.data.counts

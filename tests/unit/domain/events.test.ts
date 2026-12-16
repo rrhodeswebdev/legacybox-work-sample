@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { dataCounts, parseEvent, type LbEvent } from '../../../src/domain/events'
+import { dataCounts, dataString, parseEvent, type LbEvent } from '../../../src/domain/events'
 
 const valid = {
   event_id: 'e1',
@@ -54,5 +54,18 @@ describe('dataCounts', () => {
 
   test('drops non-number entries', () => {
     expect(dataCounts(withData({ counts: { VHS: 2, photos: 'some' } }))).toEqual({ VHS: 2 })
+  })
+})
+
+describe('dataString', () => {
+  const withData = (data: Record<string, unknown>): LbEvent => ({ ...valid, data })
+
+  test('reads a string field', () => {
+    expect(dataString(withData({ item_id: 'itm_1' }), 'item_id')).toBe('itm_1')
+  })
+
+  test("'' when missing or not a string", () => {
+    expect(dataString(withData({}), 'item_id')).toBe('')
+    expect(dataString(withData({ item_id: 7 }), 'item_id')).toBe('')
   })
 })

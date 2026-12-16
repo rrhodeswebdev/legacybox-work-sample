@@ -174,8 +174,9 @@ src/
 
 ## What breaks first at 100× the volume
 
-`npm run scale` copies `events.json` 100 times over (200 customers, 300 orders, each with their own ids, interleaved the
-way a real feed arrives) and times a replay.
+`npm run scale` copies `events.json` 100 times over (200 customers, 300 orders,
+each with their own ids, interleaved the way a real feed arrives) and times a
+replay.
 
 | Volume | Events | Total time | Per event |
 |---|---|---|---|
@@ -286,11 +287,11 @@ tape, is a good one to show, because the frame shows the fix worked.
 
 ## Hours
 
-About **3 hours** of on-screen time, spread over several evenings:
+About **4 hours** of on-screen time, spread over several evenings:
 
 - **About 2 hours planning:** working through the specification and the
   implementation plan with Claude, and setting up the development guidelines
   for Claude Code to follow (`AGENTS.md` and the per-layer `CONTEXT.md` files).
 - **About 1 hour building, give or take:** letting the agent implement the plan
   task by task, with about 5 minutes of review after each task.
-- **Writing this README and the brief:** _add before sending._
+- **About 1 hour writing:** this README and the brief.

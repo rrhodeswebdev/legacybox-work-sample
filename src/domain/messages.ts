@@ -21,3 +21,16 @@ export const readyText = (): string =>
 
 export const shippedText = (): string =>
   'Your originals are on their way home to you. Thank you for trusting us with them.'
+
+/** What families call the item: a film reel, a photo batch, or (default) a tape. */
+const itemNoun = (format: string): string =>
+  /film/i.test(format) ? 'film reel' : /photo/i.test(format) ? 'photo batch' : 'tape'
+
+const theItem = (label: string, format: string): string =>
+  label === '' ? `one of your ${itemNoun(format)}s` : `your ${itemNoun(format)} '${label}'`
+
+/** Bad news about one item: name the cause gently, then say what happens next. */
+export const attentionText = (label: string, reason: string, format: string): string =>
+  reason === 'cannot_play_mold'
+    ? `We found mold on ${theItem(label, format)}, and we weren't able to play it safely. We're so sorry. Your original is coming home with the rest of your box.`
+    : `We ran into a problem with ${theItem(label, format)} and couldn't digitize it the usual way. We're so sorry. Our team will reach out with what we found and what we can do, and your original is coming home with the rest of your box.`

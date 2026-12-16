@@ -1,5 +1,5 @@
 import { dataCounts, dataString, type LbEvent } from './events'
-import { boxText, readyText, shippedText, startedText } from './messages'
+import { attentionText, boxText, readyText, shippedText, startedText } from './messages'
 import { STAGE, emptyStep, notify, orderFor, thenStep, withOrder, type EngineState, type StageType, type Step } from './state'
 
 type Handler = (state: EngineState, e: LbEvent, now: string) => Step
@@ -70,18 +70,55 @@ const itemDigitized: Handler = (state, e, now) => {
   return sendStage(recorded, e.order_id, 'item_digitized', e.event_id, now, startedText())
 }
 
+/** The one reason that can wait for the digest: the team is repairing the item and may fix it first. */
+const CAN_WAIT = 'tape_broken_repairing'
+
+/**
+ * A problem with one item. A repair waits for the daily digest, which may get to say
+ * "it's fixed". Anything else (mold, or a reason we have not seen before) goes out right away.
+ */
+const itemNeedsAttention: Handler = (state, e, now) => {
+  const itemId = dataString(e, 'item_id')
+  if (itemId === '') return { ...emptyStep(state), warnings: [`${e.event_id}: item_needs_attention without an item_id, skipped`] }
+  const reason = dataString(e, 'reason')
+  const label = dataString(e, 'label')
+  const order = orderFor(state, e)
+  const known = order.attention[itemId]
+  if (known && known.reason === reason) return emptyStep(state)
+
+  const record = (sentImmediately: boolean) =>
+    withOrder(state, {
+      ...order,
+      attention: {
+        ...order.attention,
+        [itemId]: { reason, label, sentImmediately, toldRepairing: known?.toldRepairing ?? false, toldFixed: false },
+      },
+    })
+
+  if (reason === CAN_WAIT) return emptyStep(record(false))
+  return notify(record(true), {
+    key: `${e.order_id}:item_needs_attention:${itemId}`,
+    customer_id: order.customer_id,
+    order_id: e.order_id,
+    type: 'item_needs_attention',
+    event_id: e.event_id,
+    sent_at: now,
+    text: attentionText(label, reason, dataString(e, 'format')),
+  })
+}
+
 /** A lifecycle event whose only effect is its message. */
 const stageMessage =
   (type: StageType, text: () => string): Handler =>
   (state, e, now) =>
     sendStage(withOrder(state, orderFor(state, e)), e.order_id, type, e.event_id, now, text())
 
-/** One handler per event type in the feed. Task 5 fills in item_needs_attention. */
+/** One handler per event type in the feed. */
 const handlers: Readonly<Record<string, Handler>> = {
   box_received: boxReceived,
   items_counted: itemsCounted,
   item_digitized: itemDigitized,
-  item_needs_attention: ignore,
+  item_needs_attention: itemNeedsAttention,
   order_quality_checked: ignore, // internal step: families never hear about it
   order_ready: stageMessage('order_ready', readyText),
   box_shipped_back: stageMessage('box_shipped_back', shippedText),

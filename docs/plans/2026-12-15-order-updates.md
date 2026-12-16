@@ -292,7 +292,7 @@ test('happy path in order', () => {
 
 Rules: `item_needs_attention` with `reason === 'tape_broken_repairing'` → record in `attention` (all flags false); the digest handles it. Any other reason → `notify` with key `${order_id}:item_needs_attention:${item_id}`, text `attentionText(label, reason)`, record with `sentImmediately: true`. Not gated by stage.
 
-- [ ] **Step 1: Write failing tests**
+- [x] **Step 1: Write failing tests**
 
 ```ts
 test('cannot_play_mold goes out right away', () => {
@@ -308,9 +308,9 @@ test('tape_broken_repairing does not go out right away', () => {
 })
 ```
 
-- [ ] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** `npm test && npm run typecheck` → PASS
-- [ ] **Step 5: Commit** `feat: problem items that cannot wait go out right away`
-- [ ] **Step 6: Stop for candidate review**
+- [x] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** `npm test && npm run typecheck` → PASS
+- [x] **Step 5: Commit** `feat: problem items that cannot wait go out right away`
+- [x] **Step 6: Stop for candidate review**
 
 ---
 

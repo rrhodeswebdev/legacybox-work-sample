@@ -196,11 +196,13 @@ now done" line is still true and stays.
   otherwise it says it is being repaired.
 - *Candidate's decision (Task 6 review):* "since" is strict. Only a scan whose
   `occurred_at` is later than the repair report's counts as the fix. A scan from
-  before the report does not count, even if it arrives late. In the real file
-  `itm_3` was scanned on Dec 1 (`evt_0116`, arriving late) before the repair was
-  reported on Dec 3 04:12 (`evt_0005`); the fix is the Dec 3 20:05 re-scan
-  (`evt_0009`). Comparing event times, not arrival order, also lets a report
-  that arrives late still see a scan made after it.
+  before the report does not count, even if it arrives late. Comparing event
+  times, not arrival order, also lets a report that arrives late still see a
+  scan made after it. In the real file `ord_1042`'s Wedding tape (`itm_3`) is
+  reported on Dec 3 04:12 (`evt_0005`) and scanned once, Dec 3 20:05
+  (`evt_0009`), so the file never exercises the stricter case; unit tests do.
+  Item ids repeat across orders (`itm_1`–`itm_7` appear in more than one
+  order), so items are always keyed within their order.
 - *Claude's call:* if "being repaired" went out and the item is digitized later,
   the next digest says it is fixed, so the worry is closed rather than left open.
 - `cannot_play_mold` goes out right away.

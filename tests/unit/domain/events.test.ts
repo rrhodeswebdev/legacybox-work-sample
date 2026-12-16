@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { parseEvent } from '../../../src/domain/events'
+import { dataCounts, parseEvent, type LbEvent } from '../../../src/domain/events'
 
 const valid = {
   event_id: 'e1',
@@ -37,5 +37,22 @@ describe('parseEvent', () => {
     const result = parseEvent(withoutData)
     expect(result.ok).toBe(true)
     if (result.ok) expect(result.event.data).toEqual({})
+  })
+})
+
+describe('dataCounts', () => {
+  const withData = (data: Record<string, unknown>): LbEvent => ({ ...valid, data })
+
+  test('reads format counts', () => {
+    expect(dataCounts(withData({ counts: { VHS: 4, photos: 1 } }))).toEqual({ VHS: 4, photos: 1 })
+  })
+
+  test('null when counts is missing or not an object', () => {
+    expect(dataCounts(withData({}))).toBeNull()
+    expect(dataCounts(withData({ counts: 'lots' }))).toBeNull()
+  })
+
+  test('drops non-number entries', () => {
+    expect(dataCounts(withData({ counts: { VHS: 2, photos: 'some' } }))).toEqual({ VHS: 2 })
   })
 })

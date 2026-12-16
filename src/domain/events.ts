@@ -40,3 +40,12 @@ export const parseEvent = (raw: unknown): ParseResult => {
     },
   }
 }
+
+/** `data.counts` as format → number, or null when absent or malformed. Non-number entries are dropped. */
+export const dataCounts = (e: LbEvent): Readonly<Record<string, number>> | null => {
+  const counts = e.data.counts
+  if (!isRecord(counts)) return null
+  return Object.fromEntries(
+    Object.entries(counts).filter((entry): entry is [string, number] => typeof entry[1] === 'number'),
+  )
+}

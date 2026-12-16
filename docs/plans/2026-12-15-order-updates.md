@@ -229,7 +229,7 @@ test('malformed input: one warning, no throw, state unchanged', () => {
 
 Rules: `box_received` → `toldStage >= 1` ? nothing : `boxHeld = true`. `items_counted` → store counts; if `toldStage < 1`: `boxHeld = false`, `sendStage('box_received', event_id, now, boxText(counts))`.
 
-- [ ] **Step 1: Write failing tests**
+- [x] **Step 1: Write failing tests**
 
 ```ts
 test('box message waits for the count and includes it', () => {
@@ -244,10 +244,10 @@ test('count before box_received sends the message; the late box_received sends n
 })
 ```
 
-- [ ] **Step 2: Run** `npx vitest run tests/unit/domain/box.test.ts` → FAIL
-- [ ] **Step 3: Implement.** **Step 4: Run** `npm test && npm run typecheck` → PASS
-- [ ] **Step 5: Commit** `feat: box arrival message waits for the item count`
-- [ ] **Step 6: Stop for candidate review**
+- [x] **Step 2: Run** `npx vitest run tests/unit/domain/box.test.ts` → FAIL
+- [x] **Step 3: Implement.** **Step 4: Run** `npm test && npm run typecheck` → PASS
+- [x] **Step 5: Commit** `feat: box arrival message waits for the item count`
+- [x] **Step 6: Stop for candidate review**
 
 ---
 

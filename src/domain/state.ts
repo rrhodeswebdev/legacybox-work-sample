@@ -1,3 +1,5 @@
+import type { LbEvent } from './events'
+
 /** Lifecycle points a family is told about, in order. */
 export type StageType = 'box_received' | 'item_digitized' | 'order_ready' | 'box_shipped_back'
 export type NotifyType = StageType | 'item_needs_attention'
@@ -90,3 +92,28 @@ export const thenStep = (a: Step, f: (s: EngineState) => Step): Step => {
   }
 }
 
+/** The order this event belongs to: the stored one, or a fresh one if this is its first event. */
+export const orderFor = (state: EngineState, e: LbEvent): OrderState =>
+  state.orders[e.order_id] ?? {
+    order_id: e.order_id,
+    customer_id: e.customer_id,
+    toldStage: 0,
+    boxHeld: false,
+    counts: null,
+    digitized: [],
+    items: {},
+    newSinceDigest: [],
+    attention: {},
+  }
+
+/** A new state with this order stored (added or replaced). */
+export const withOrder = (state: EngineState, order: OrderState): EngineState => ({
+  ...state,
+  orders: { ...state.orders, [order.order_id]: order },
+})
+
+/** Sends a notification unless one with the same key already went out (fixed rule 1). */
+export const notify = (state: EngineState, n: Notification): Step =>
+  state.sentKeys.includes(n.key)
+    ? emptyStep(state)
+    : { ...emptyStep({ ...state, sentKeys: [...state.sentKeys, n.key] }), notifications: [n] }

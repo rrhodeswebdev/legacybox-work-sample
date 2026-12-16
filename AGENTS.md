@@ -32,4 +32,5 @@ Layers: [domain](src/domain/CONTEXT.md) · [application](src/application/CONTEXT
 - No new statuses: rules key only on event `type` and `data.reason`.
 - Tests name events by `event_id`, never by file position.
 - Commits: small; never squash or amend a reviewed commit; review fixes start with `review:`; no `Co-Authored-By` or other AI attribution trailer.
+- Review stops: after each plan task, give the candidate a guided summary: what changed and why, key snippets inline, which tests prove what, and every ruling made.
 - `docs/assessment.md` is local reference only: never commit it.

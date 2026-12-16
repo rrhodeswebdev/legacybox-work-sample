@@ -131,6 +131,12 @@ The candidate chose **A**.
 | `box_shipped_back` | **Right away** |
 | duplicate, or anything no longer true | **Never** |
 
+Message voice (candidate's decision): plain and warm, written as "we". Bad news
+names the cause gently and says what happens next, e.g. for `cannot_play_mold`:
+"We found mold on your tape 'Wedding', and we weren't able to play it safely.
+We're so sorry. Your original is coming home with the rest of your box." All
+wording lives in `src/domain/messages.ts`.
+
 Digest grouping (candidate's decision): **one digest per customer per day**,
 with a section per order. This still satisfies fixed rule 3 and a test asserts it.
 

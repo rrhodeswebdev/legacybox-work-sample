@@ -1,0 +1,101 @@
+[
+  {
+    "key": "ord_2001:box_received",
+    "customer_id": "cus_88",
+    "order_id": "ord_2001",
+    "type": "box_received",
+    "event_id": "evt_0113",
+    "sent_at": "2026-11-30T21:10:00Z",
+    "text": "Your box arrived safely at our Chattanooga facility, and we've checked in everything inside: 8 VHS, 2 MiniDV. We'll let you know as soon as we start on your memories."
+  },
+  {
+    "key": "ord_2001:item_digitized",
+    "customer_id": "cus_88",
+    "order_id": "ord_2001",
+    "type": "item_digitized",
+    "event_id": "evt_0114",
+    "sent_at": "2026-12-01T15:00:00Z",
+    "text": "Good news: we've started digitizing your memories. We'll send you a short note each day with what's done."
+  },
+  {
+    "key": "ord_1042:box_received",
+    "customer_id": "cus_77",
+    "order_id": "ord_1042",
+    "type": "box_received",
+    "event_id": "evt_0002",
+    "sent_at": "2026-12-01T18:40:05Z",
+    "text": "Your box arrived safely at our Chattanooga facility, and we've checked in everything inside: 4 VHS, 1 8mm film, 1 photos. We'll let you know as soon as we start on your memories."
+  },
+  {
+    "key": "ord_1042:item_digitized",
+    "customer_id": "cus_77",
+    "order_id": "ord_1042",
+    "type": "item_digitized",
+    "event_id": "evt_0003",
+    "sent_at": "2026-12-02T14:10:00Z",
+    "text": "Good news: we've started digitizing your memories. We'll send you a short note each day with what's done."
+  },
+  {
+    "key": "ord_2001:order_ready",
+    "customer_id": "cus_88",
+    "order_id": "ord_2001",
+    "type": "order_ready",
+    "event_id": "evt_0125",
+    "sent_at": "2026-12-02T15:10:00Z",
+    "text": "Your memories are ready. Everything from your box has been digitized and checked, and it's waiting for you in your online library."
+  },
+  {
+    "key": "ord_2001:box_shipped_back",
+    "customer_id": "cus_88",
+    "order_id": "ord_2001",
+    "type": "box_shipped_back",
+    "event_id": "evt_0126",
+    "sent_at": "2026-12-03T17:30:00Z",
+    "text": "Your originals are on their way home to you. Thank you for trusting us with them."
+  },
+  {
+    "key": "ord_1043:box_received",
+    "customer_id": "cus_77",
+    "order_id": "ord_1043",
+    "type": "box_received",
+    "event_id": "evt_0014",
+    "sent_at": "2026-12-03T19:20:45Z",
+    "text": "Your box arrived safely at our Chattanooga facility, and we've checked in everything inside: 120 VHS, 12 8mm film, 10 photos. We'll let you know as soon as we start on your memories."
+  },
+  {
+    "key": "ord_1043:item_digitized",
+    "customer_id": "cus_77",
+    "order_id": "ord_1043",
+    "type": "item_digitized",
+    "event_id": "evt_0015",
+    "sent_at": "2026-12-04T13:05:00Z",
+    "text": "Good news: we've started digitizing your memories. We'll send you a short note each day with what's done."
+  },
+  {
+    "key": "ord_1042:order_ready",
+    "customer_id": "cus_77",
+    "order_id": "ord_1042",
+    "type": "order_ready",
+    "event_id": "evt_0011",
+    "sent_at": "2026-12-04T14:30:00Z",
+    "text": "Your memories are ready. Everything from your box has been digitized and checked, and it's waiting for you in your online library."
+  },
+  {
+    "key": "ord_1043:item_needs_attention:itm_88",
+    "customer_id": "cus_77",
+    "order_id": "ord_1043",
+    "type": "item_needs_attention",
+    "event_id": "evt_0111",
+    "sent_at": "2026-12-05T02:31:09Z",
+    "text": "We found mold on one of your tapes, and we weren't able to play it safely. We're so sorry. Your original is coming home with the rest of your box."
+  },
+  {
+    "key": "ord_1042:box_shipped_back",
+    "customer_id": "cus_77",
+    "order_id": "ord_1042",
+    "type": "box_shipped_back",
+    "event_id": "evt_0012",
+    "sent_at": "2026-12-05T16:00:00Z",
+    "text": "Your originals are on their way home to you. Thank you for trusting us with them."
+  }
+]

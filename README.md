@@ -23,6 +23,10 @@ npm run replay       # reads data/events.json, writes out/
   triggered it and the time it went out;
 - `out/digests/<date>_<customer>.html`: one daily digest per customer per day.
 
+The output for `data/events.json` is committed in [`examples/`](examples/), so
+you can read the messages and open the six digests without running anything.
+`OUT_DIR=examples npm run replay` regenerates it.
+
 Another feed: `npm run replay -- path/to/events.json`.
 
 The same rules also run behind an HTTP API:
@@ -44,8 +48,9 @@ Settings come from `PORT`, `DATA_PATH` and `OUT_DIR`, with the defaults above.
 - The rules: a pure function that takes the current state and one event and
   returns what the family should hear. `events.json` is replayed through it in
   the order the events arrived.
-- From the real file: 11 messages sent right away (`out/notifications.json`)
-  and 6 daily digests rendered as HTML (`out/digests/`).
+- From the real file: 11 messages sent right away
+  ([`examples/notifications.json`](examples/notifications.json)) and 6 daily
+  digests rendered as HTML ([`examples/digests/`](examples/digests/)).
 - 138 tests, run with `npm test`, including checks of the four fixed rules and
   of each trap in the file against `events.json` itself.
 - A small HTTP API (Hono) that runs the same rules, so the logic could sit

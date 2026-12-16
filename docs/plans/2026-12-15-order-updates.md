@@ -488,8 +488,8 @@ test('escapes labels', () => {
 
 ### Task 9: Checkpoint — core slice complete
 
-- [ ] **Step 1:** `npm test && npm run typecheck && npm run replay` → all pass, `11 notifications, 6 digests`.
-- [ ] **Step 2:** Ask the candidate whether to continue with Task 10 or go straight to Task 11 (they track the time).
+- [x] **Step 1:** `npm test && npm run typecheck && npm run replay` → all pass, `11 notifications, 6 digests`.
+- [x] **Step 2:** Ask the candidate whether to continue with Task 10 or go straight to Task 11 (they track the time).
 
 ---
 

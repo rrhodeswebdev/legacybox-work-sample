@@ -12,7 +12,7 @@ Tested on Node 26.
 
 ```bash
 npm install
-npm test             # 127 tests: the rules, the real file, the HTTP API, the architecture
+npm test             # 138 tests: the rules, the real file, the HTTP API, the architecture
 npm run typecheck
 npm run replay       # reads data/events.json, writes out/
 ```
@@ -46,7 +46,7 @@ Settings come from `PORT`, `DATA_PATH` and `OUT_DIR`, with the defaults above.
   the order the events arrived.
 - From the real file: 11 messages sent right away (`out/notifications.json`)
   and 6 daily digests rendered as HTML (`out/digests/`).
-- 127 tests, run with `npm test`, including checks of the four fixed rules and
+- 138 tests, run with `npm test`, including checks of the four fixed rules and
   of each trap in the file against `events.json` itself.
 - A small HTTP API (Hono) that runs the same rules, so the logic could sit
   behind a live feed instead of a file.

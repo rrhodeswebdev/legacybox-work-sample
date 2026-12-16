@@ -535,15 +535,15 @@ Write each of these out in full:
 
 For each section Claude asks the listed question, drafts from the answer, and the candidate edits. Claude never fills a candidate-only item without asking.
 
-- [ ] **How to run** (Claude drafts): `npm install`, `npm test`, `npm run replay`, `npm run dev` + curl examples.
-- [ ] **What I built, what I cut, why** — ask: which cut matters most to you (time zones, persistence, real email)?
-- [ ] **Architecture** (Claude drafts): functional core / imperative shell, the layers, the import rule and the test that enforces it.
-- [ ] **How the rules work** (Claude drafts from the design's Rules table) **+ one rule I almost picked** — ask: which alternative did you seriously consider (repairs right away, per-order digests, quiet hours)?
-- [ ] **What breaks first at 100x** — Claude lists candidates (immutable copy of state per event; `includes` scans over growing arrays; one in-memory process; one global watermark, so a single new-day event flushes every customer); candidate picks the lead.
-- [ ] **How I checked the AI's work + the excerpt** — ask which moment to show (the empty Notion fetch; off-by-one arrival positions caught by the reviewer; the candidate overriding invented "repairing/final" statuses; simulation vs code agreement).
-- [ ] **One idea to make the wait easier** — ask for the candidate's own first.
-- [ ] **Hours** — candidate fills.
-- [ ] **Commit** `docs: README`; **Stop for candidate review**
+- [x] **How to run** (Claude drafts): `npm install`, `npm test`, `npm run replay`, `npm run dev` + curl examples.
+- [x] **What I built, what I cut, why** — ask: which cut matters most to you (time zones, persistence, real email)?
+- [x] **Architecture** (Claude drafts): functional core / imperative shell, the layers, the import rule and the test that enforces it.
+- [x] **How the rules work** (Claude drafts from the design's Rules table) **+ one rule I almost picked** — ask: which alternative did you seriously consider (repairs right away, per-order digests, quiet hours)?
+- [x] **What breaks first at 100x** — Claude lists candidates (immutable copy of state per event; `includes` scans over growing arrays; one in-memory process; one global watermark, so a single new-day event flushes every customer); candidate picks the lead.
+- [x] **How I checked the AI's work + the excerpt** — ask which moment to show (the empty Notion fetch; off-by-one arrival positions caught by the reviewer; the candidate overriding invented "repairing/final" statuses; simulation vs code agreement).
+- [x] **One idea to make the wait easier** — ask for the candidate's own first.
+- [x] **Hours** — candidate fills.
+- [x] **Commit** `docs: README`; **Stop for candidate review**
 
 ---
 

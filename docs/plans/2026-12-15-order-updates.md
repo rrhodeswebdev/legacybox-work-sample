@@ -447,7 +447,7 @@ export const loadConfig: (env: Readonly<Record<string, string | undefined>>) => 
 
 `src/cli/replay.ts`: `loadConfig(process.env)` → `createMemoryStore()` → `ingest(store)(readEventsFile(argv[2] ?? dataPath))` → `close(store)()` → `writeOutputs` → print `N notifications, M digests` and each warning.
 
-- [ ] **Step 1: Write failing tests**
+- [x] **Step 1: Write failing tests**
 
 ```ts
 // tests/integration/ingest.test.ts
@@ -479,10 +479,10 @@ test('escapes labels', () => {
 })
 ```
 
-- [ ] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** `npm test && npm run typecheck` → PASS
-- [ ] **Step 5: Run** `npm run replay` → prints `11 notifications, 6 digests`; `ls out/digests` lists 6 files.
-- [ ] **Step 6: Commit** `feat: ingest service, memory store, HTML digests and replay command`
-- [ ] **Step 7: Stop for candidate review** (candidate opens the six HTML files in a browser)
+- [x] **Step 2: Run** → FAIL. **Step 3: Implement.** **Step 4: Run** `npm test && npm run typecheck` → PASS
+- [x] **Step 5: Run** `npm run replay` → prints `11 notifications, 6 digests`; `ls out/digests` lists 6 files.
+- [x] **Step 6: Commit** `feat: ingest service, memory store, HTML digests and replay command`
+- [x] **Step 7: Stop for candidate review** (candidate opens the six HTML files in a browser)
 
 ---
 

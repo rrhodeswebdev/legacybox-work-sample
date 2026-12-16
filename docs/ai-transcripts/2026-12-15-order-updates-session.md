@@ -2988,3 +2988,144 @@ What are the requirements of the assesment? and only include the requirements. h
 ### Ryan · 2026-12-16 22:53 UTC
 
 include the transcript and commit it
+
+<details><summary>1 tool action</summary>
+
+- `Bash`: Re-export transcript, commit it, tick Task 13, ledger
+
+</details>
+
+#### Claude
+
+The transcript is committed as `6930629 docs: add AI session transcripts`. Task 13 is complete, and so are all 13 tasks in the plan.
+
+## What was committed
+
+- **`docs/ai-transcripts/2026-12-15-order-updates-session.md`:** the readable export, now about 3,000 lines. I re-exported it just before committing, so it includes everything up to your "include the transcript" message. The redaction check found nothing left.
+- **The plan:** the Task 13 checkboxes are ticked.
+
+## Where everything stands
+
+| Requirement | Status |
+|---|---|
+| Command that reads `events.json` | `npm run replay` |
+| The rules, with the four fixed ones | done; each fixed rule is tested against the real file |
+| Digests as HTML files | 6 in `out/digests/` |
+| Tests with one command | `npm test`: 127 passing, also from a fresh clone |
+| One-page brief | `BRIEF.md`, checked to fit one printed page |
+| README, all six sections | done, hours set to 4 |
+| Committed as you went, no squashing | 25+ small commits, no AI trailers |
+| AI config committed | `AGENTS.md`, `CLAUDE.md`, the per-layer `CONTEXT.md` files, the design and the plan |
+| Transcript, or at least an excerpt | both: the excerpt in the README and the full export |
+| Repo link | **yours to do:** push, and share it or invite `adamlaz` |
+
+## Next: the final review
+
+The last step in the plan is a review of the whole project by a fresh reviewer agent that hasn't seen any of our conversation. It reads the code, tests and docs against the design and plan, and checks the decisions I logged along the way. I'd then fix anything it rates important, with a test for each fix. Minor findings get listed for you rather than fixed. After that, I re-export the transcript so it covers the review too.
+
+It runs on its own for a few minutes and costs one extra agent's worth of usage. Should I start the final review?
+
+### Ryan · 2026-12-16 22:54 UTC
+
+have you created a github repo that this is pushed to?
+
+<details><summary>1 tool action</summary>
+
+- `Bash`: Check whether the repo has any remote
+
+</details>
+
+#### Claude
+
+No. The repo exists only on your machine, on the `main` branch, with no remote set up. Nothing has been pushed anywhere.
+
+The assessment allows two ways to share it:
+- **A public repo:** anyone with the link can see it.
+- **A private repo** with `adamlaz` invited as a collaborator: only you and they can see it.
+
+A few things to settle before it goes up:
+
+1. **Your email is on every commit.** All of them are authored as `[email redacted]`, so anyone who can see the repo can see it. That matters most for a public repo. A private repo with an invite limits it to the reviewer.
+2. **The final review hasn't run yet.** I'd do it first so the pushed history is complete. Pushing now and pushing the review's commits later also works, since we never rewrite history.
+3. **I can create it with the GitHub CLI (`gh`),** if it's installed and logged in to your account. Creating a repo and pushing is visible to others, so I won't do either without your go-ahead.
+
+How do you want to share it: public, or private with `adamlaz` invited? And should I run the final review before creating and pushing the repo?
+
+### Ryan · 2026-12-16 22:55 UTC
+
+run the final review first, then make it public
+
+#### Claude
+
+Starting the final review. First I'll build the review package, which covers everything since the first commit:
+
+<details><summary>3 tool actions</summary>
+
+- `Bash`: Build review package and find reviewer template and focus
+- `Bash`: Read the code-reviewer template and count rulings
+- `Agent`: Final whole-branch code review (general-purpose)
+
+</details>
+
+#### Claude
+
+While the review runs, I'll check that the GitHub CLI is ready for the publish step afterwards. This only reads your login status and changes nothing.
+
+<details><summary>1 tool action</summary>
+
+- `Bash`: Check GitHub CLI is installed and logged in
+
+</details>
+
+#### Claude
+
+The GitHub CLI is installed and logged in as **rrhodeswebdev**, so publishing is ready once the review is done.
+
+The final review is running now in the background. A fresh reviewer is going through the code, tests, README and brief against the assessment, the design and the plan, and is trying to break the four fixed rules with crafted event sequences. I'll be notified when it finishes.
+
+When it's done, I'll:
+1. **Sort its findings.** Important ones get fixed, each with a failing test first; minor ones get listed for you rather than fixed.
+2. **Re-export the transcript** so it covers the review, and commit.
+3. **Create the public repo** `rrhodeswebdev/legacybox-work-sample` and push `main`.
+
+#### Claude
+
+The review is back. Verdict: ready **with fixes**. All four fixed rules hold on the real file and under the reorderings and duplicates the reviewer threw at it, and the README and brief numbers match real output. I've re-graded its findings by what a family would actually experience. Three go into the fix pass:
+
+1. **(Important, as the reviewer rated it) A ready order's digest can still show progress.** If a repair is fixed on the same day the order goes ready, the family gets "Everything from your box has been digitized", then a digest saying "2 of 3 done". That breaks the spec and contradicts the README.
+2. **(I'm raising this from Minor) Impossible dates get through.** `2026-12-99` passes the timestamp check. That one bad date would push the shared clock past every real December day and freeze all digests for the month. We added the format check specifically to catch bad timestamps, so it should catch this.
+3. **(I'm raising this from Minor) A held arrival message goes out right before "ready".** If a box arrives, nothing is counted, and the order goes ready, the family gets "we'll let you know as soon as we start" in the same second as "your memories are ready". That breaks fixed rule 2.
+
+Writing the failing tests for all three first:
+
+<details><summary>3 tool actions</summary>
+
+- `Bash`: Locate existing tests near the three fixes
+- `Bash`: Show the timestamp rejection test
+- `Bash`: Add failing tests for the three fixes and run
+
+</details>
+
+#### Claude
+
+All 9 fail for the right reasons. The HTML test also fails the type check, because `done` can't be null yet. Now the three fixes:
+
+<details><summary>4 tool actions</summary>
+
+- `Bash`: Read parseEvent and done/total usages
+- `Bash`: Implement the three fixes, run suite, typecheck, replay, scale
+- `Bash`: Tidy scale output, read design text on box release
+- `Bash`: Update design note on held box release
+
+</details>
+
+#### Claude
+
+The design already said a ready order's digest drops progress, so the code now matches it. I'll commit each fix on its own with the `review:` prefix, then record the outcomes in the progress log:
+
+<details><summary>2 tool actions</summary>
+
+- `Bash`: Commit three review fixes and ledger the outcomes
+- `Bash`: Update README test count, re-export transcript, commit both
+
+</details>

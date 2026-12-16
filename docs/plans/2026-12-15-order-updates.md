@@ -551,14 +551,14 @@ For each section Claude asks the listed question, drafts from the answer, and th
 
 **Files:** Create `BRIEF.md`
 
-- [ ] **Who it's for, the problem in their words** — ask: "What would a nervous customer write in a support email?"
-- [ ] **Build first / leave out** — Claude proposes from the design; candidate edits.
-- [ ] **Rollout, widening, off switch** — ask: who sees it first (staff's own orders? new orders only?) and what turns it off?
-- [ ] **Support day one** — Claude drafts what families now receive and when; candidate adds what support says about mold and repair messages.
-- [ ] **One number to move, one to watch** — ask; Claude may suggest ("where's my order" contacts per order; complaints or unsubscribes after an attention message).
-- [ ] **Questions before starting** — Claude seeds (customer time zones; how often repairs fail; can a "ready" order reopen); candidate adds.
-- [ ] Check it fits on one printed page.
-- [ ] **Commit** `docs: one-page brief`; **Stop for candidate review**
+- [x] **Who it's for, the problem in their words** — ask: "What would a nervous customer write in a support email?"
+- [x] **Build first / leave out** — Claude proposes from the design; candidate edits.
+- [x] **Rollout, widening, off switch** — ask: who sees it first (staff's own orders? new orders only?) and what turns it off?
+- [x] **Support day one** — Claude drafts what families now receive and when; candidate adds what support says about mold and repair messages.
+- [x] **One number to move, one to watch** — ask; Claude may suggest ("where's my order" contacts per order; complaints or unsubscribes after an attention message).
+- [x] **Questions before starting** — Claude seeds (customer time zones; how often repairs fail; can a "ready" order reopen); candidate adds.
+- [x] Check it fits on one printed page.
+- [x] **Commit** `docs: one-page brief`; **Stop for candidate review**
 
 ---
 

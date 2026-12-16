@@ -28,7 +28,7 @@ const repairsHtml = (lines: DigestOrder['attention']): string =>
 const sectionHtml = (o: DigestOrder): string => `
     <section>
       <h2>${escapeHtml(orderHeading(o.order_id))}</h2>
-      <p class="progress">${escapeHtml(progressText(o.done, o.total))}</p>${newItemsHtml(o.newItems)}${repairsHtml(o.attention)}
+      ${o.done === null ? '' : `<p class="progress">${escapeHtml(progressText(o.done, o.total))}</p>`}${newItemsHtml(o.newItems)}${repairsHtml(o.attention)}
     </section>`
 
 /** One customer's daily email as a full HTML document. Every value from the feed is escaped. */

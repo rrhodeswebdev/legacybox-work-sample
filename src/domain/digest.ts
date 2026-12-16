@@ -38,7 +38,8 @@ const repairLines = (order: OrderState): { lines: AttentionLine[]; attention: Re
 
 /** One order's section of today's digest (null when there is nothing new), and the order after it. */
 const orderSection = (order: OrderState): { section: DigestOrder | null; order: OrderState } => {
-  const newIds = order.toldStage < STAGE.order_ready ? order.newSinceDigest : []
+  const ready = order.toldStage >= STAGE.order_ready
+  const newIds = ready ? [] : order.newSinceDigest
   const { lines, attention } = repairLines(order)
   const after: OrderState = { ...order, newSinceDigest: [], attention }
   if (newIds.length === 0 && lines.length === 0) return { section: null, order: after }
@@ -46,8 +47,8 @@ const orderSection = (order: OrderState): { section: DigestOrder | null; order: 
     order: after,
     section: {
       order_id: order.order_id,
-      done: order.digitized.length,
-      total: order.counts ? sum(order.counts) || null : null,
+      done: ready ? null : order.digitized.length,
+      total: ready || !order.counts ? null : sum(order.counts) || null,
       newItems: newIds.map(item_id => ({ item_id, label: order.items[item_id]?.label ?? '', format: order.items[item_id]?.format ?? '' })),
       attention: lines,
     },

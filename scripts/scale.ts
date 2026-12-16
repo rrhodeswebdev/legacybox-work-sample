@@ -29,7 +29,7 @@ for (const k of sizes.length > 0 ? sizes : [1, 10, 100]) {
 }
 
 const digestLines = (r: Step): string[] =>
-  r.digests.map(d => `  ${d.date} ${d.customer_id}: ${d.orders.map(o => `${o.order_id} ${o.done}/${o.total ?? '?'}`).join(', ')}`)
+  r.digests.map(d => `  ${d.date} ${d.customer_id}: ${d.orders.map(o => `${o.order_id} ${o.done === null ? 'ready' : `${o.done}/${o.total ?? '?'}`}`).join(', ')}`)
 
 const badClock = { event_id: 'evt_bad_clock', order_id: 'ord_other', customer_id: 'cus_other', type: 'order_quality_checked', occurred_at: '2026-12-09T08:00:00Z', data: {} }
 console.log('\nDigests from events.json as it is:')

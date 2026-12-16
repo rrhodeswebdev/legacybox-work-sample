@@ -93,6 +93,19 @@ describe('daily digest', () => {
     expect(lines.filter(a => a.item_id === 'x')).toEqual([])
   })
 
+  test('a repair fixed on the day the order goes ready is told, without progress', () => {
+    const r = play([
+      ev('items_counted', { data: { counts: { VHS: 3 } }, occurred_at: D1 }),
+      repairing('w', D1),
+      digitized('w', '2026-12-01T15:00:00Z'),
+      ev('order_ready', { occurred_at: '2026-12-01T18:00:00Z' }),
+      nextDay(D2),
+    ])
+    const section = r.digests[0]!.orders[0]!
+    expect(section.attention.map(a => [a.item_id, a.fixed])).toEqual([['w', true]])
+    expect([section.done, section.total]).toEqual([null, null])
+  })
+
   test('progress is dropped once the order is ready', () => {
     const r = play([digitized('a', D1), ev('order_ready', { occurred_at: D1 }), nextDay(D2)])
     expect(r.digests.filter(d => d.date === '2026-12-01')).toEqual([])

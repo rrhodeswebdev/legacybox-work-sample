@@ -12,6 +12,12 @@ describe('digest HTML', () => {
     expect(html).toContain('38 of 142')
   })
 
+  test('a section with no progress (order already ready) shows no progress line', () => {
+    const html = renderDigest(digest(order({ done: null, total: null, attention: [{ item_id: 'a', label: 'Wedding', reason: 'tape_broken_repairing', fixed: true }] })))
+    expect(html).not.toContain('class="progress"')
+    expect(html).toContain('needed a repair')
+  })
+
   test('null total renders without "of"', () => {
     const html = renderDigest(digest(order({ done: 5, total: null })))
     expect(html).toContain('5 done')

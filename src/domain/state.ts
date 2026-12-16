@@ -59,7 +59,8 @@ export interface EngineState {
 
 export interface DigestOrder {
   readonly order_id: string
-  readonly done: number
+  /** Items done so far; null once the order is ready (the ready message already said it's all done). */
+  readonly done: number | null
   readonly total: number | null
   readonly newItems: readonly { readonly item_id: string; readonly label: string; readonly format: string }[]
   readonly attention: readonly { readonly item_id: string; readonly label: string; readonly reason: string; readonly fixed: boolean }[]
